@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biblioteca Simples</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Biblioteca</h1>
+    <p>Gerencie seus livros — adicionar, buscar e marcar como lido.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <form id="add-book-form" class="card form-card" aria-label="Adicionar livro">
+        <h2>Adicionar livro</h2>
+        <label>
+          Título
+          <input type="text" id="title" required />
+        </label>
+        <label>
+          Autor
+          <input type="text" id="author" required />
+        </label>
+        <label>
+          Ano
+          <input type="number" id="year" min="0" />
+        </label>
+        <label>
+          Gênero
+          <input type="text" id="genre" />
+        </label>
+        <div class="form-row">
+          <button type="submit" class="btn">Adicionar</button>
+          <button type="reset" class="btn btn-secondary">Limpar</button>
+        </div>
+      </form>
+
+      <div class="card search-card" aria-label="Pesquisar e filtros">
+        <h2>Buscar</h2>
+        <input type="search" id="search" placeholder="Pesquisar por título, autor ou gênero" />
+        <div class="form-row">
+          <label>
+            Mostrar:
+            <select id="filter">
+              <option value="all">Todos</option>
+              <option value="read">Lidos</option>
+              <option value="unread">Não lidos</option>
+            </select>
+          </label>
+          <button id="clear-storage" class="btn btn-danger">Limpar biblioteca</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="books-section">
+      <h2>Livros</h2>
+      <div id="books-list" class="books-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Feito com ♥ — Biblioteca Simples</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
